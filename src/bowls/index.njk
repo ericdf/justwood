@@ -32,6 +32,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
     x-data='{
       open: false, current: 0,
       images: [{% for img in segImages %}"{{ img | url }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      alts: [{% for img in segImages %}"{{ imageAlts[img] }}"{% if not loop.last %},{% endif %}{% endfor %}],
       prev() { this.current = (this.current - 1 + this.images.length) % this.images.length },
       next() { this.current = (this.current + 1) % this.images.length }
     }'
@@ -40,14 +41,14 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       {% for img in segImages %}
       <button @click="open = true; current = {{ loop.index0 }}"
               class="flex-1 overflow-hidden focus:outline-none group min-w-0 bg-paper">
-        {% image img, "Segmented bowl " + loop.index, "(min-width: 768px) 25vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
+        {% image img, imageAlts[img], "(min-width: 768px) 25vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
       </button>
       {% endfor %}
     </div>
     <div class="md:hidden flex flex-col gap-1">
       {% for img in segImages %}
       <button @click="open = true; current = {{ loop.index0 }}" class="w-full focus:outline-none bg-paper p-4">
-        {% image img, "Segmented bowl " + loop.index, "100vw", "lazy", "w-full h-auto object-contain" %}
+        {% image img, imageAlts[img], "100vw", "lazy", "w-full h-auto object-contain" %}
       </button>
       {% endfor %}
     </div>
@@ -60,7 +61,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       <button @click="prev()" class="absolute left-4 md:left-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">‹</button>
       <button @click="next()" class="absolute right-4 md:right-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">›</button>
       <template x-for="(img, i) in images" :key="i">
-        <img x-show="current === i" :src="img" :alt="'Segmented bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
+        <img x-show="current === i" :src="img" :alt="alts[i]" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
         <span x-text="current + 1">1</span> / <span x-text="images.length">{{ segImages.length }}</span>
@@ -95,6 +96,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
     x-data='{
       open: false, current: 0,
       images: [{% for img in foundImages %}"{{ img | url }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      alts: [{% for img in foundImages %}"{{ imageAlts[img] }}"{% if not loop.last %},{% endif %}{% endfor %}],
       prev() { this.current = (this.current - 1 + this.images.length) % this.images.length },
       next() { this.current = (this.current + 1) % this.images.length }
     }'
@@ -103,14 +105,14 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       {% for img in foundImages %}
       <button @click="open = true; current = {{ loop.index0 }}"
               class="aspect-square overflow-hidden focus:outline-none group bg-paper">
-        {% image img, "Found wood bowl " + loop.index, "(min-width: 768px) 25vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
+        {% image img, imageAlts[img], "(min-width: 768px) 25vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
       </button>
       {% endfor %}
     </div>
     <div class="md:hidden flex flex-col gap-1">
       {% for img in foundImages %}
       <button @click="open = true; current = {{ loop.index0 }}" class="w-full focus:outline-none bg-paper p-4">
-        {% image img, "Found wood bowl " + loop.index, "100vw", "lazy", "w-full h-auto object-contain" %}
+        {% image img, imageAlts[img], "100vw", "lazy", "w-full h-auto object-contain" %}
       </button>
       {% endfor %}
     </div>
@@ -123,7 +125,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       <button @click="prev()" class="absolute left-4 md:left-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">‹</button>
       <button @click="next()" class="absolute right-4 md:right-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">›</button>
       <template x-for="(img, i) in images" :key="i">
-        <img x-show="current === i" :src="img" :alt="'Found wood bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
+        <img x-show="current === i" :src="img" :alt="alts[i]" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
         <span x-text="current + 1">1</span> / <span x-text="images.length">{{ foundImages.length }}</span>
@@ -153,6 +155,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
     x-data='{
       open: false, current: 0,
       images: [{% for img in carvedImages %}"{{ img | url }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      alts: [{% for img in carvedImages %}"{{ imageAlts[img] }}"{% if not loop.last %},{% endif %}{% endfor %}],
       prev() { this.current = (this.current - 1 + this.images.length) % this.images.length },
       next() { this.current = (this.current + 1) % this.images.length }
     }'
@@ -161,14 +164,14 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       {% for img in carvedImages %}
       <button @click="open = true; current = {{ loop.index0 }}"
               class="flex-1 overflow-hidden focus:outline-none group min-w-0 bg-paper">
-        {% image img, "Hand carved bowl " + loop.index, "(min-width: 768px) 33vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
+        {% image img, imageAlts[img], "(min-width: 768px) 33vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" %}
       </button>
       {% endfor %}
     </div>
     <div class="md:hidden flex flex-col gap-1">
       {% for img in carvedImages %}
       <button @click="open = true; current = {{ loop.index0 }}" class="w-full focus:outline-none bg-paper p-4">
-        {% image img, "Hand carved bowl " + loop.index, "100vw", "lazy", "w-full h-auto object-contain" %}
+        {% image img, imageAlts[img], "100vw", "lazy", "w-full h-auto object-contain" %}
       </button>
       {% endfor %}
     </div>
@@ -181,7 +184,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
       <button @click="prev()" class="absolute left-4 md:left-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">‹</button>
       <button @click="next()" class="absolute right-4 md:right-10 text-ground/60 hover:text-ground font-light leading-none" style="font-size: 3rem;">›</button>
       <template x-for="(img, i) in images" :key="i">
-        <img x-show="current === i" :src="img" :alt="'Hand carved bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
+        <img x-show="current === i" :src="img" :alt="alts[i]" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
         <span x-text="current + 1">1</span> / <span x-text="images.length">{{ carvedImages.length }}</span>

@@ -19,7 +19,7 @@ primaryImage: /assets/images/kurotake-panel/featured.jpg
     {% if piece.category == "panels" %}
     <div class="group overflow-hidden">
       <a href="{{ ('/work/' + piece.slug + '/') | url }}" class="block">
-        {% image piece.primaryImage, piece.title, "grid-2", "lazy", "w-full h-auto transition-transform duration-700 group-hover:scale-[1.02]" %}
+        {% image piece.primaryImage, imageAlts[piece.primaryImage], "grid-2", "lazy", "w-full h-auto transition-transform duration-700 group-hover:scale-[1.02]" %}
       </a>
       <div class="mt-2 px-3 pb-5">
         <h3 class="font-display text-xl font-light text-charcoal">

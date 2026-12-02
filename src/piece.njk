@@ -15,7 +15,7 @@ eleventyComputed:
 {# Hero — portrait or heroFit 'contain': solid warm bg, contained; standard: full-width cover #}
 {% if piece.orientation == 'portrait' or piece.heroFit == 'contain' %}
 <section class="piece-hero relative w-full h-[75vh] flex items-center justify-center bg-paper">
-  {% image piece.primaryImage, piece.title, "100vw", "eager", "max-h-full w-auto object-contain" %}
+  {% image piece.primaryImage, imageAlts[piece.primaryImage], "100vw", "eager", "max-h-full w-auto object-contain" %}
   <div class="scroll-hint-wrap" style="color: var(--color-ash);"
        onclick="document.querySelector('.piece-content').scrollIntoView({behavior:'smooth'})">
     <div class="scroll-hint">{% include "scroll-chevron.njk" %}</div>
@@ -23,7 +23,7 @@ eleventyComputed:
 </section>
 {% else %}
 <section class="piece-hero relative w-full h-[75vh] overflow-hidden">
-  {% image piece.primaryImage, piece.title, "100vw", "eager", "w-full h-full object-cover", "object-position: " + (piece.heroObjectPosition or "center") %}
+  {% image piece.primaryImage, imageAlts[piece.primaryImage], "100vw", "eager", "w-full h-full object-cover", "object-position: " + (piece.heroObjectPosition or "center") %}
   <div class="scroll-hint-wrap" style="color: rgba(255,255,255,0.9);"
        onclick="document.querySelector('.piece-content').scrollIntoView({behavior:'smooth'})">
     <div class="scroll-hint">{% include "scroll-chevron.njk" %}</div>
@@ -90,6 +90,7 @@ eleventyComputed:
     open: false,
     current: 0,
     images: ["{{ piece.primaryImage | url }}"{% if piece.images and piece.images.length %}{% for img in piece.images %},"{{ img | url }}"{% endfor %}{% endif %}],
+    alts: ["{{ imageAlts[piece.primaryImage] }}"{% for img in piece.images %},"{{ imageAlts[img] }}"{% endfor %}],
     prev() { this.current = (this.current - 1 + this.images.length) % this.images.length },
     next() { this.current = (this.current + 1) % this.images.length }
   }'
@@ -117,12 +118,12 @@ eleventyComputed:
       style="scroll-snap-type: x mandatory;"
     >
       <button @click="open = true; current = 0" class="relative flex-none overflow-hidden focus:outline-none group" style="width: 33.333%; height: 500px; scroll-snap-align: start;">
-        {% image piece.primaryImage, piece.title, "33vw", "lazy", "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" %}
+        {% image piece.primaryImage, imageAlts[piece.primaryImage], "33vw", "lazy", "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" %}
       </button>
       {% for img in piece.images %}
       {% set imgPos = (piece.imagesObjectPosition and piece.imagesObjectPosition[loop.index0]) or "center" %}
       <button @click="open = true; current = {{ loop.index0 + 1 }}" class="relative flex-none overflow-hidden focus:outline-none group" style="width: 33.333%; height: 500px; scroll-snap-align: start;">
-        {% image img, piece.title + " — detail " + loop.index, "33vw", "lazy", "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]", "object-position: " + imgPos %}
+        {% image img, imageAlts[img], "33vw", "lazy", "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]", "object-position: " + imgPos %}
       </button>
       {% endfor %}
     </div>
@@ -131,11 +132,11 @@ eleventyComputed:
   {# Mobile: single-column stack #}
   <div class="md:hidden flex flex-col gap-1">
     <button @click="open = true; current = 0" class="w-full focus:outline-none">
-      {% image piece.primaryImage, piece.title, "100vw", "lazy", "w-full h-auto" %}
+      {% image piece.primaryImage, imageAlts[piece.primaryImage], "100vw", "lazy", "w-full h-auto" %}
     </button>
     {% for img in piece.images %}
     <button @click="open = true; current = {{ loop.index0 + 1 }}" class="w-full focus:outline-none">
-      {% image img, piece.title + " — detail " + loop.index, "100vw", "lazy", "w-full h-auto" %}
+      {% image img, imageAlts[img], "100vw", "lazy", "w-full h-auto" %}
     </button>
     {% endfor %}
   </div>
@@ -176,7 +177,7 @@ eleventyComputed:
       <img
         x-show="current === i"
         :src="img"
-        :alt="'{{ piece.title }} — ' + (i === 0 ? 'hero' : 'detail ' + i)"
+        :alt="alts[i]"
         class="max-h-[90vh] max-w-[90vw] object-contain"
         @click.stop
       >
@@ -213,7 +214,7 @@ eleventyComputed:
       <article class="group">
         <a href="{{ ('/work/' + rel.slug + '/') | url }}" class="block">
           <div class="overflow-hidden bg-paper flex items-center justify-center {% if rel.relatedCardOrientation == 'portrait' %}aspect-[3/4]{% else %}aspect-[4/3]{% endif %}">
-            {% image rel.primaryImage, rel.title, "(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" %}
+            {% image rel.primaryImage, imageAlts[rel.primaryImage], "(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw", "lazy", "w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" %}
           </div>
           <div class="mt-2 px-1">
             <p class="font-ui text-[11px] tracking-widest uppercase text-charcoal/80 mb-1">{{ rel.category }}</p>
