@@ -5,7 +5,7 @@
 #}
 <nav id="category-nav" class="sticky z-40 bg-ground border-b border-ash" style="top: 52px;">
   <div class="overflow-x-auto">
-    <div class="flex items-center gap-0 px-8{% if piece %} max-w-7xl mx-auto{% endif %} whitespace-nowrap font-ui text-[11px] tracking-widest uppercase">
+    <div class="flex items-center gap-0 px-8{% if piece or navContained %} max-w-7xl mx-auto{% endif %} whitespace-nowrap font-ui text-[11px] tracking-widest uppercase">
       {% set cats = [
         { id: "furniture", name: "Furniture", url: "/furniture/" },
         { id: "lighting",  name: "Lighting",  url: "/lighting/" },
