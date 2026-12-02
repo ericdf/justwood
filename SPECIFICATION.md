@@ -156,7 +156,7 @@ Each section follows this pattern:
 
 **Furniture:** 2 pieces (Heirloom Bed, Parquet Table) in `grid-cols-2`, each `col-span-2` (full width). Pulled from `pieces.json` by slug using the `getBySlug` filter.
 
-**Lighting:** 2 pieces (Igeta Lantern, Water Drop Lamp) side by side in `grid-cols-2`. Portrait lamps on `--color-paper` background with `object-contain`.
+**Lighting:** 2 pieces (Igeta Lamp, Water Drop Lamp) side by side in `grid-cols-2`. Portrait lamps on `--color-paper` background with `object-contain`.
 
 **Panels:** 2 pieces (Kurotake Panel, Sakura/Kumiko Panel) side by side in `grid-cols-2 items-center`.
 
@@ -212,7 +212,7 @@ Both variants: height `75vh`, animated scroll-hint chevron (fades via Intersecti
 
 `max-w-7xl` container. `grid-cols-1 md:grid-cols-3 gap-16`.
 - **Left 2/3:** Title (with optional `titleJapanese` in Noto Serif JP), category label, description paragraphs (split on `\n\n`)
-- **Right 1/3:** Sidebar with Materials, Dimensions, Wiring (conditional), and a "Commission this piece" border button linking to `/commission/`
+- **Right 1/3:** Sidebar with Materials, Dimensions, Wiring (conditional), and a "Commission something like this" border button linking to `/commission/`
 
 ### Secondary Images
 
@@ -255,8 +255,9 @@ Array of objects. Key fields:
 Bowls are **not** in `pieces.json` — they have no `/work/` pages.
 
 **Notable slugs and titles (as built):**
-- `igeta-lantern` — Igeta Lantern (formerly "Igeta Lamp" in spec; slug retained from original site)
-- `water-drop-lantern` — Water Drop Lamp (renamed from "Water Drop Lantern")
+- `igeta-lamp` — Igeta Lamp (renamed from `igeta-lantern`; old URL redirects via `src/redirects.njk`)
+- `water-drop-lamp` — Water Drop Lamp (renamed from `water-drop-lantern`; old URL redirects)
+- `shoji-lamp` — Shoji Lamp (renamed from `shoji-lantern`; old URL redirects)
 - `kumiko-panel` — Sakura Wall Panel (renamed from "Kumiko Wall Panel")
 
 ### `src/_data/bowls.json`
