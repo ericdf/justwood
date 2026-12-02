@@ -183,7 +183,7 @@ eleventyComputed:
     </template>
 
     <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
-      <span x-text="current + 1"></span> / <span x-text="images.length"></span>
+      <span x-text="current + 1">1</span> / <span x-text="images.length">{{ (piece.images.length if piece.images else 0) + 1 }}</span>
     </p>
   </div>
 

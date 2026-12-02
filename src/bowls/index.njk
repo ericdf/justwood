@@ -63,7 +63,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
         <img x-show="current === i" :src="img" :alt="'Segmented bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
-        <span x-text="current + 1"></span> / <span x-text="images.length"></span>
+        <span x-text="current + 1">1</span> / <span x-text="images.length">{{ segImages.length }}</span>
       </p>
     </div>
   </div>
@@ -126,7 +126,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
         <img x-show="current === i" :src="img" :alt="'Found wood bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
-        <span x-text="current + 1"></span> / <span x-text="images.length"></span>
+        <span x-text="current + 1">1</span> / <span x-text="images.length">{{ foundImages.length }}</span>
       </p>
     </div>
   </div>
@@ -184,7 +184,7 @@ primaryImage: /assets/images/segmented-bowls/tornado.png
         <img x-show="current === i" :src="img" :alt="'Hand carved bowl ' + (i + 1)" class="max-h-[90vh] max-w-[90vw] object-contain">
       </template>
       <p class="absolute bottom-6 font-ui text-sm tracking-widest text-ground/50">
-        <span x-text="current + 1"></span> / <span x-text="images.length"></span>
+        <span x-text="current + 1">1</span> / <span x-text="images.length">{{ carvedImages.length }}</span>
       </p>
     </div>
   </div>
