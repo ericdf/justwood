@@ -11,14 +11,18 @@ title: Commission
     Yours can be too.
   </p>
 
+  <p class="font-body text-charcoal leading-relaxed mb-12">
+    Every piece is made to order. The sizes, woods, and finishes shown are those of the piece pictured, and any of them can change to suit you.
+  </p>
+
   {# Process steps #}
   <div class="space-y-12 mb-20">
     {% set steps = [
-      { n: "01", title: "Begin a conversation", body: "Send a message describing what you have in mind — the space, the function, the feeling you're after. No brief is too vague to start." },
-      { n: "02", title: "Scope and design", body: "We'll talk through materials, dimensions, joinery, and timeline. I'll sketch options and we'll land on a design that's right for your space." },
-      { n: "03", title: "Proposal and deposit", body: "You'll receive a written proposal with pricing and an estimated completion date. A 50% deposit confirms the commission and reserves your place in the queue." },
+      { n: "01", title: "Begin a conversation", body: "Send me an email. The address is at the end of this page." },
+      { n: "02", title: "Deposit and design", body: "Let’s talk through materials, dimensions, joinery, and timeline. I’ll sketch options and refine them into a design that’s right for your space. A deposit begins the design phase. I set it from an initial price range, and it covers sketches and one round of revisions. When the revisions are done, I give you a final price, and if you go ahead, the deposit is credited toward it. Deposits are not refundable." },
+      { n: "03", title: "Proposal", body: "You'll receive a written proposal with pricing and an estimated completion date." },
       { n: "04", title: "Build", body: "I'll keep you informed as the piece takes shape — progress photos, material choices, and any decisions that arise in the making." },
-      { n: "05", title: "Delivery", body: "Most pieces are delivered in person within the Bay Area. Large furniture isn’t shipped—fit and placement are part of the work." }
+      { n: "05", title: "Delivery", body: "Furniture is delivered, or picked up, in the Bay Area only. Smaller items can be shipped. Fit and placement are part of the work." }
     ] %}
     {% for step in steps %}
     <div class="flex gap-8">
@@ -29,6 +33,14 @@ title: Commission
       </div>
     </div>
     {% endfor %}
+  </div>
+
+  {# Designers and architects #}
+  <div class="border-t border-ash pt-16 mb-16">
+    <h2 class="font-display text-3xl font-light text-charcoal mb-4">For designers and architects</h2>
+    <p class="font-body text-charcoal leading-relaxed">
+      I’m glad to work with you, and delighted to see your concept developed. I prepare the drawings of what can actually be built, and those become the implementation plan. Whoever signs the contract approves revisions. You’re welcome to photograph the finished piece; please credit Eric Friedman, Just Wood Design. Trade terms are available on request.
+    </p>
   </div>
 
   {# Contact #}
