@@ -81,6 +81,23 @@ h2[id], section[id] {
   scroll-margin-top: 100px;
 }
 
+/* Home gallery anchor: clear the main nav only */
+#work {
+  scroll-margin-top: 52px;
+}
+
+/* Current section in the header and footer nav */
+nav [aria-current="page"],
+header [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+header [aria-current="page"] {
+  color: var(--color-ground);
+}
+
 /* Scroll hint chevron */
 .scroll-hint-wrap {
   position: absolute;

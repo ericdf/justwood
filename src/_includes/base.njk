@@ -30,6 +30,16 @@
 </head>
 <body class="min-h-screen">
 
+  {# Current nav section: piece and category pages all belong to Work #}
+  {% set navUrl = page.url or "" %}
+  {% set navCurrent = "" %}
+  {% for s in ["/work/", "/furniture/", "/lighting/", "/panels/", "/bowls/", "/objects/"] %}
+    {% if navUrl.indexOf(s) == 0 %}{% set navCurrent = "work" %}{% endif %}
+  {% endfor %}
+  {% for s in ["about", "commission", "tools"] %}
+    {% if navUrl.indexOf("/" + s + "/") == 0 %}{% set navCurrent = s %}{% endif %}
+  {% endfor %}
+
   {# Navigation #}
   <header x-data="{ open: false }" class="sticky top-0 z-50 bg-blackwood text-ground">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -39,10 +49,10 @@
 
       {# Desktop nav #}
       <ul class="hidden md:flex gap-8 font-ui font-light tracking-wider text-sm uppercase">
-        <li><a href="{{ '/' | url }}" class="text-ash hover:text-ground transition-colors">Work</a></li>
-        <li><a href="{{ '/about/' | url }}" class="text-ash hover:text-ground transition-colors">About</a></li>
-        <li><a href="{{ '/commission/' | url }}" class="text-ash hover:text-ground transition-colors">Commission</a></li>
-        <li><a href="{{ '/tools/' | url }}" class="text-ash hover:text-ground transition-colors">Tools</a></li>
+        <li><a href="{{ '/#work' | url }}"{% if navCurrent == "work" %} aria-current="page"{% endif %} class="text-ash hover:text-ground transition-colors">Work</a></li>
+        <li><a href="{{ '/about/' | url }}"{% if navCurrent == "about" %} aria-current="page"{% endif %} class="text-ash hover:text-ground transition-colors">About</a></li>
+        <li><a href="{{ '/commission/' | url }}"{% if navCurrent == "commission" %} aria-current="page"{% endif %} class="text-ash hover:text-ground transition-colors">Commission</a></li>
+        <li><a href="{{ '/tools/' | url }}"{% if navCurrent == "tools" %} aria-current="page"{% endif %} class="text-ash hover:text-ground transition-colors">Tools</a></li>
       </ul>
 
       {# Hamburger #}
@@ -59,10 +69,10 @@
     {# Mobile menu #}
     <div x-show="open" x-transition class="md:hidden border-t border-charcoal">
       <ul class="flex flex-col font-ui font-light tracking-wider text-sm uppercase">
-        <li><a href="{{ '/' | url }}" @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">Work</a></li>
-        <li><a href="{{ '/about/' | url }}" @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">About</a></li>
-        <li><a href="{{ '/commission/' | url }}" @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">Commission</a></li>
-        <li><a href="{{ '/tools/' | url }}" @click="open=false" class="block px-6 py-4 text-ash hover:text-ground">Tools</a></li>
+        <li><a href="{{ '/#work' | url }}"{% if navCurrent == "work" %} aria-current="page"{% endif %} @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">Work</a></li>
+        <li><a href="{{ '/about/' | url }}"{% if navCurrent == "about" %} aria-current="page"{% endif %} @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">About</a></li>
+        <li><a href="{{ '/commission/' | url }}"{% if navCurrent == "commission" %} aria-current="page"{% endif %} @click="open=false" class="block px-6 py-4 text-ash hover:text-ground border-b border-charcoal">Commission</a></li>
+        <li><a href="{{ '/tools/' | url }}"{% if navCurrent == "tools" %} aria-current="page"{% endif %} @click="open=false" class="block px-6 py-4 text-ash hover:text-ground">Tools</a></li>
       </ul>
     </div>
   </header>
@@ -85,10 +95,10 @@
         <p class="font-ui text-xs tracking-wider text-charcoal/50 mt-2">&copy;&nbsp;2026 Eric Friedman</p>
       </div>
       <nav class="flex gap-8 font-ui text-xs tracking-wider uppercase text-charcoal/80">
-        <a href="{{ '/' | url }}" class="hover:text-charcoal transition-colors">Work</a>
-        <a href="{{ '/about/' | url }}" class="hover:text-charcoal transition-colors">About</a>
-        <a href="{{ '/commission/' | url }}" class="hover:text-charcoal transition-colors">Commission</a>
-        <a href="{{ '/tools/' | url }}" class="hover:text-charcoal transition-colors">Tools</a>
+        <a href="{{ '/#work' | url }}"{% if navCurrent == "work" %} aria-current="page"{% endif %} class="hover:text-charcoal transition-colors">Work</a>
+        <a href="{{ '/about/' | url }}"{% if navCurrent == "about" %} aria-current="page"{% endif %} class="hover:text-charcoal transition-colors">About</a>
+        <a href="{{ '/commission/' | url }}"{% if navCurrent == "commission" %} aria-current="page"{% endif %} class="hover:text-charcoal transition-colors">Commission</a>
+        <a href="{{ '/tools/' | url }}"{% if navCurrent == "tools" %} aria-current="page"{% endif %} class="hover:text-charcoal transition-colors">Tools</a>
       </nav>
     </div>
   </footer>
