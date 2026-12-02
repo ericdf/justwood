@@ -12,8 +12,8 @@ eleventyComputed:
   ogTitle: "{% if piece.shortTitle %}{{ piece.shortTitle }}{% else %}{{ piece.title }}{% endif %} — {{ site.title }}"
 ---
 
-{# Hero — portrait: solid warm bg, contained; standard: full-width cover #}
-{% if piece.orientation == 'portrait' %}
+{# Hero — portrait or heroFit 'contain': solid warm bg, contained; standard: full-width cover #}
+{% if piece.orientation == 'portrait' or piece.heroFit == 'contain' %}
 <section class="piece-hero relative w-full h-[75vh] flex items-center justify-center bg-paper">
   {% image piece.primaryImage, piece.title, "100vw", "eager", "max-h-full w-auto object-contain" %}
   <div class="scroll-hint-wrap" style="color: var(--color-ash);"
