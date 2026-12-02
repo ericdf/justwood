@@ -1,0 +1,27 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: redirect
+redirects:
+  - from: /work/igeta-lantern/
+    to: /work/igeta-lamp/
+  - from: /work/water-drop-lantern/
+    to: /work/water-drop-lamp/
+  - from: /work/shoji-lantern/
+    to: /work/shoji-lamp/
+permalink: "{{ redirect.from }}"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url={{ redirect.to | url }}">
+  <link rel="canonical" href="{{ site.url }}{{ redirect.to }}">
+  <title>Just Wood</title>
+</head>
+<body>
+  <a href="{{ redirect.to | url }}">Redirecting…</a>
+</body>
+</html>

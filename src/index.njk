@@ -62,8 +62,8 @@ ogTitle: "Just Wood: Made by hand. Built to last."
 </section>
 
 {# ── LIGHTING ──────────────────────────────────────────────────────── #}
-{% set igeta    = pieces | getBySlug("igeta-lantern") %}
-{% set waterdrop = pieces | getBySlug("water-drop-lantern") %}
+{% set igeta    = pieces | getBySlug("igeta-lamp") %}
+{% set waterdrop = pieces | getBySlug("water-drop-lamp") %}
 
 <section class="border-t border-ash mt-10 md:mt-16">
   <div class="px-8 py-5">
@@ -72,7 +72,7 @@ ogTitle: "Just Wood: Made by hand. Built to last."
   <div class="grid grid-cols-2 gap-[4px]">
 
     <div class="group">
-      <a href="{{ '/work/igeta-lantern/' | url }}" class="flex items-center justify-center"
+      <a href="{{ '/work/igeta-lamp/' | url }}" class="flex items-center justify-center"
          style="background-color: var(--color-paper); height: max(280px, 49vw);">
         {% image igeta.primaryImage, igeta.title, "grid-2", "lazy", "max-h-full w-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]" %}
       </a>
@@ -85,7 +85,7 @@ ogTitle: "Just Wood: Made by hand. Built to last."
     </div>
 
     <div class="group">
-      <a href="{{ '/work/water-drop-lantern/' | url }}" class="flex items-center justify-center"
+      <a href="{{ '/work/water-drop-lamp/' | url }}" class="flex items-center justify-center"
          style="background-color: var(--color-paper); height: max(280px, 49vw);">
         {% image waterdrop.primaryImage, waterdrop.title, "grid-2", "lazy", "max-h-full w-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]" %}
       </a>

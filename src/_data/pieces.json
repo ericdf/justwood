@@ -39,7 +39,7 @@
   {
     "title": "Igeta Lamp",
     "titleJapanese": "井桁",
-    "slug": "igeta-lantern",
+    "slug": "igeta-lamp",
     "category": "lighting",
     "featured": false,
     "orientation": "portrait",
@@ -52,15 +52,15 @@
     "wiring": "Battery or wired",
     "excerpt": "Cherry lamp with Port Orford cedar kumiko panels and water drop paper",
     "description": "This lamp's four panels are backed by ginwashi mizutama, an elegant handmade paper whose name means \"drops of water\" — a motif visible in the organic dot pattern embedded in the sheet. Intriguing fibrous inclusions further texture the light as it passes through.\n\nThe kumiko pattern takes its name, igeta (井桁), from the Japanese word for \"well frame\" — the lattice placed over a community well, a symbol of water, shared resources, and the bonds they sustain. That meaning is made literal here: the kanji 井 itself appears at the center of each panel, so the symbol and the structure become one.\n\nThe base is just over 8 inches square, well proportioned for an end table or nightstand, and can be configured for battery or conventional wiring to suit any placement. A removable floating cap completes the lamp form, giving it the self-contained quality of a traditional garden stone lamp.",
-    "primaryImage": "/assets/images/igeta-lantern/featured.jpeg",
+    "primaryImage": "/assets/images/igeta-lamp/featured.jpeg",
     "images": [
-      "/assets/images/igeta-lantern/Igeta - 1.png",
-      "/assets/images/igeta-lantern/Igeta - 2.png"
+      "/assets/images/igeta-lamp/Igeta - 1.png",
+      "/assets/images/igeta-lamp/Igeta - 2.png"
     ]
   },
   {
     "title": "Water Drop Lamp",
-    "slug": "water-drop-lantern",
+    "slug": "water-drop-lamp",
     "category": "lighting",
     "featured": false,
     "orientation": "portrait",
@@ -73,13 +73,13 @@
     "wiring": "Battery or wired",
     "excerpt": "Cherry table lamp with mitsugumite kumiko panels and water drop paper",
     "description": "The four panels of this lamp are backed by ginwashi mizutama, a handmade paper whose name evokes its character: mizutama means \"drops of water,\" an organic dot pattern woven into every sheet. Fibrous inclusions give the illuminated surface a quiet, living quality.\n\nWhat sets this lamp apart is its kumiko lattice, worked in the mitsugumite pattern — an intricate three-way joint that produces a continuous field of interlocking triangles and diamonds across each panel. The construction is as compelling up close as it is from across the room. Tapered legs and a clean-lined cap give the piece a lighter, more open presence than a traditional box lamp.\n\nThe base is just over 8 inches square, suited to an end table or nightstand, and available in battery or wired configurations.",
-    "primaryImage": "/assets/images/water-drop-lantern/featured.jpeg",
+    "primaryImage": "/assets/images/water-drop-lamp/featured.jpeg",
     "images": [
-      "/assets/images/water-drop-lantern/Lamp with chapeau - 2 of 6.jpeg",
-      "/assets/images/water-drop-lantern/Lamp with chapeau - 3 of 6.jpeg",
-      "/assets/images/water-drop-lantern/Lamp with chapeau - 4 of 6.jpeg",
-      "/assets/images/water-drop-lantern/Lamp with chapeau - 5 of 6.jpeg",
-      "/assets/images/water-drop-lantern/Lamp with chapeau - 6 of 6.jpeg"
+      "/assets/images/water-drop-lamp/Lamp with chapeau - 2 of 6.jpeg",
+      "/assets/images/water-drop-lamp/Lamp with chapeau - 3 of 6.jpeg",
+      "/assets/images/water-drop-lamp/Lamp with chapeau - 4 of 6.jpeg",
+      "/assets/images/water-drop-lamp/Lamp with chapeau - 5 of 6.jpeg",
+      "/assets/images/water-drop-lamp/Lamp with chapeau - 6 of 6.jpeg"
     ]
   },
   {
@@ -179,7 +179,7 @@
   {
     "title": "Shoji Lamp",
     "titleJapanese": "障子",
-    "slug": "shoji-lantern",
+    "slug": "shoji-lamp",
     "category": "lighting",
     "featured": false,
     "date": "2024-01-18",
@@ -188,9 +188,9 @@
     "wiring": "Battery or wired",
     "excerpt": "Cherry table lamp with shoji panels and an asa-no-ha kumiko medallion",
     "description": "Designed for an end table and well suited to reading light, this lamp balances opposing energies: the flared legs and gently curved roof push outward and upward, while the grid of shoji panes and the central kumiko medallion draw the eye inward. The tension between those forces gives the piece its character.\n\nThe panes are backed by Warlon, a translucent material chosen for its fire resistance — though the lamp itself runs on cool LEDs. At the center of the front panel, a single asa-no-ha medallion provides a focal point: the hemp leaf pattern, an ancient symbol of growth and resilience. A piece of black bamboo crowns the roofline, a small whimsical flourish against the wider sweep of the eaves.\n\nThis lamp was made in the workshop of Jay van Arsdale, one of the foremost kumiko artists in the West, whose patient mentorship shaped both the piece and the maker. Available in battery or wired configurations.",
-    "primaryImage": "/assets/images/shoji-lantern/featured.jpeg",
+    "primaryImage": "/assets/images/shoji-lamp/featured.jpeg",
     "images": [
-      "/assets/images/shoji-lantern/shoji_lamp2.jpeg"
+      "/assets/images/shoji-lamp/shoji_lamp2.jpeg"
     ]
   },
   {
