@@ -5,7 +5,7 @@
 #}
 <nav id="category-nav" class="sticky z-40 bg-ground border-b border-ash" style="top: 52px;">
   <div class="overflow-x-auto">
-    <div class="flex items-center gap-0 px-8 whitespace-nowrap font-ui text-[11px] tracking-widest uppercase">
+    <div class="flex items-center gap-0 px-8{% if piece %} max-w-7xl mx-auto{% endif %} whitespace-nowrap font-ui text-[11px] tracking-widest uppercase">
       {% set cats = [
         { id: "furniture", name: "Furniture", url: "/furniture/" },
         { id: "lighting",  name: "Lighting",  url: "/lighting/" },
@@ -22,7 +22,7 @@
           <button type="button" data-scroll="{{ cat.id }}"
                   class="py-4 text-charcoal hover:text-cedar transition-colors bg-transparent border-0 cursor-pointer font-ui text-[11px] tracking-widest uppercase">{{ cat.name }}</button>
         {% else %}
-          <a href="{{ cat.url | url }}"
+          <a href="{{ cat.url | url }}"{% if activeCat == cat.id %} aria-current="page"{% endif %}
              class="py-4 transition-colors {% if activeCat == cat.id %}text-charcoal font-medium{% else %}text-charcoal hover:text-cedar{% endif %}">{{ cat.name }}</a>
         {% endif %}
       {% endfor %}
@@ -46,6 +46,19 @@
       var y = window.scrollY + target.getBoundingClientRect().top - offset;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     });
+  })();
+</script>
+{% endif %}
+
+{% if activeCat %}
+<script>
+  // Phones: the row scrolls sideways, so bring the current category fully into view
+  (function () {
+    var cur = document.querySelector('#category-nav [aria-current]');
+    if (!cur) return;
+    var row = cur.closest('.overflow-x-auto');
+    var over = cur.getBoundingClientRect().right - row.getBoundingClientRect().right;
+    if (over > 0) row.scrollLeft += over;
   })();
 </script>
 {% endif %}

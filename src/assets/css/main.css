@@ -98,6 +98,11 @@ header [aria-current="page"] {
   color: var(--color-ground);
 }
 
+/* Piece text: clear both sticky bars when the hero chevron scrolls here */
+.piece-content {
+  scroll-margin-top: 96px;
+}
+
 /* Scroll hint chevron */
 .scroll-hint-wrap {
   position: absolute;

@@ -7,12 +7,12 @@ ogTitle: Just Wood Lighting
 primaryImage: /assets/images/igeta-lamp/featured.jpeg
 ---
 
-<div class="px-8 pt-16 pb-10 border-b border-ash">
+{% include "category-nav.njk" %}
+
+<div class="px-8 pt-16 pb-10">
   <h1 class="font-display text-5xl md:text-6xl font-light text-charcoal mb-4">Lighting</h1>
   <p class="font-body text-lg text-charcoal/70 max-w-2xl">Lamps in the Japanese tradition — kumiko lattice, shoji paper, and wood that glows from within.</p>
 </div>
-
-{% include "category-nav.njk" %}
 
 <div class="grid grid-cols-2 gap-[4px] mt-[4px]">
   {% for piece in pieces %}
