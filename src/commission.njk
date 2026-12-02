@@ -19,7 +19,7 @@ title: Commission
   <div class="space-y-12 mb-20">
     {% set steps = [
       { n: "01", title: "Begin a conversation", body: "Send me an email. The address is at the end of this page." },
-      { n: "02", title: "Deposit and design", body: "A deposit begins the design phase. I set the deposit from an initial price range, and it covers sketches and one round of revisions. Deposits are not refundable. We’ll talk through materials, dimensions, joinery, and timeline. I’ll sketch options and refine them into a design that’s right for your space." },
+      { n: "02", title: "Deposit and design", body: "A deposit begins the design phase. I set the deposit from an initial price range, and it covers sketches and one round of revisions. Deposits are not refundable.\n\nWe’ll talk through materials, dimensions, joinery, and timeline. I’ll sketch options and refine them into a design that’s right for your space." },
       { n: "03", title: "Proposal", body: "Based on the revised design, I give you a final price, and if you go ahead, the deposit is credited toward it." },
       { n: "04", title: "Build", body: "I’ll keep you informed as the piece takes shape — progress photos, material choices, and any decisions that arise in the making." },
       { n: "05", title: "Delivery", body: "Furniture is delivered, or picked up, in the Bay Area only. Smaller items can be shipped. Fit and placement are part of the work." }
@@ -29,7 +29,11 @@ title: Commission
       <div class="font-display text-5xl font-light text-charcoal/80 shrink-0">{{ step.n }}</div>
       <div>
         <h2 class="font-display text-2xl font-light text-charcoal mb-2">{{ step.title }}</h2>
-        <p class="font-body text-charcoal leading-relaxed">{{ step.body }}</p>
+        <div class="font-body text-charcoal leading-relaxed space-y-4">
+          {% for para in step.body.split("\n\n") %}
+          <p>{{ para }}</p>
+          {% endfor %}
+        </div>
       </div>
     </div>
     {% endfor %}
