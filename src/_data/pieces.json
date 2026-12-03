@@ -91,14 +91,13 @@
     "homeSection": "furniture",
     "homeLayout": "span",
     "date": "2026-03-05",
-    "materials": "Quartersawn redwood, walnut",
+    "materials": "Quartersawn redwood, white oak, walnut",
     "dimensions": "40″ × 40″",
     "excerpt": "Outdoor coffee table with walnut accents and a slatted lower shelf",
     "description": "Designed for an intimate outdoor seating area, this low table is milled from quartersawn, knot-free redwood — a wood prized for its resistance to warping and weathering. The frame is joined with white oak loose tenons, pinned with walnut for rock-solid mechanical strength that needs no fasteners to hide.\n\nThe centerpiece is the tabletop itself: a parquet pattern of four mitered quadrants, each filled with closely spaced redwood slats running in alternating directions. The result is a surface with the visual rhythm of traditional inlaid flooring, reimagined in a single species. Below, a slatted shelf on the lower stretchers adds practical storage, while height-adjustable feet protect the wood and keep the table level on uneven surfaces.",
     "primaryImage": "/assets/images/parquet-table/featured.jpeg",
     "images": [
-      "/assets/images/parquet-table/Parquet Table - 1.jpeg",
-      "/assets/images/parquet-table/Parquet Table - 2.jpeg"
+      "/assets/images/parquet-table/Parquet Table - 1.jpeg"
     ]
   },
   {
